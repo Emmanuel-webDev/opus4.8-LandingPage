@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel · Smart Contract Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:        oklch(0.15 0.008 275);
+    --void-deep:   oklch(0.11 0.008 275);
+    --surface:     oklch(0.19 0.010 275);
+    --line:        oklch(0.30 0.012 275);
+    --line-soft:   oklch(0.24 0.010 275);
+    --text-1:      oklch(0.96 0.004 90);   /* #F2F0EF feel */
+    --text-2:      oklch(0.72 0.010 275);
+    --text-3:      oklch(0.52 0.012 275);
+    --ember:       oklch(0.76 0.15 58);
+    --ember-soft:  oklch(0.76 0.15 58 / 0.14);
+    --enter: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--text-2);
+    font-family:"Space Grotesk", system-ui, sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    letter-spacing:0.01em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .veil{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 78% 12%, transparent 40%, var(--void-deep) 100%);
+  }
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:"Space Mono", monospace;
+    font-size:0.72rem;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--line);}
+  h1,h2,h3{font-family:"Syne", sans-serif;color:var(--text-1);text-wrap:balance;letter-spacing:-0.01em;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 28px;
+    max-width:1180px;margin:0 auto;
+  }
+  .brand{font-family:"Syne";font-weight:800;color:var(--text-1);font-size:1.05rem;letter-spacing:-0.02em;}
+  .brand span{color:var(--ember);}
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{
+    font-family:"Space Mono",monospace;font-size:0.74rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--text-3);text-decoration:none;transition:color .2s var(--enter);
+  }
+  .nav-links a:hover{color:var(--text-1);}
+  .nav-links a.ghlink{color:var(--text-1);border:1px solid var(--line);padding:8px 16px;border-radius:100px;transition:all .25s var(--enter);}
+  .nav-links a.ghlink:hover{background:var(--text-1);color:var(--void);transform:scale(0.95);border-color:var(--text-1);}
+
+  /* HERO */
+  header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px;}
+  .hero-tag{margin-bottom:36px;}
+  .hero-title{
+    font-weight:800;
+    font-size:clamp(2.9rem, 9vw, 6.6rem);
+    line-height:0.98;
+    letter-spacing:-0.03em;
+  }
+  .hero-title .stroke{
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--text-1);
+  }
+  .hero-title .em{color:var(--ember);}
+  .hero-sub{
+    max-width:52ch;margin-top:32px;font-size:clamp(1.05rem,2vw,1.32rem);
+    color:var(--text-2);line-height:1.6;font-weight:300;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:44px;align-items:center;}
+  .btn{
+    font-family:"Space Grotesk";font-weight:500;font-size:0.95rem;
+    padding:15px 28px;border-radius:100px;text-decoration:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;transition:all .25s var(--enter);border:1px solid transparent;
+  }
+  .btn-primary{background:var(--text-1);color:var(--void);}
+  .btn-primary:hover{transform:scale(0.95);background:var(--ember);color:var(--void-deep);}
+  .btn-ghost{border-color:var(--line);color:var(--text-1);}
+  .btn-ghost:hover{transform:scale(0.95);border-color:var(--text-2);background:var(--surface);}
+  .hero-meta{
+    display:flex;gap:34px;margin-top:64px;flex-wrap:wrap;
+    font-family:"Space Mono",monospace;font-size:0.78rem;letter-spacing:0.1em;color:var(--text-3);
+  }
+  .hero-meta b{color:var(--text-1);font-weight:700;display:block;font-family:"Syne";font-size:1.5rem;letter-spacing:-0.01em;margin-bottom:2px;}
+
+  /* SECTION */
+  section{padding:110px 0;border-top:1px solid var(--line-soft);}
+  .sec-head{max-width:60ch;margin-bottom:64px;}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;line-height:1.05;margin-top:22px;}
+  .sec-head p{margin-top:20px;font-size:1.1rem;color:var(--text-2);font-weight:300;}
+
+  /* WHAT I DO */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;}
+  .pillar{padding:40px 36px;border-right:1px solid var(--line-soft);transition:background .3s var(--enter);}
+  .pillar:last-child{border-right:none;}
+  .pillar:hover{background:var(--surface);}
+  .pillar .n{font-family:"Space Mono",monospace;font-size:0.74rem;color:var(--ember);letter-spacing:0.2em;}
+  .pillar h3{font-size:1.4rem;margin:20px 0 12px;font-weight:700;}
+  .pillar p{font-size:0.98rem;color:var(--text-2);font-weight:300;line-height:1.6;}
+
+  /* STACK */
+  .stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .stack-block h3{font-size:1.25rem;font-weight:700;margin-bottom:6px;display:flex;align-items:baseline;gap:12px;}
+  .stack-block .era{font-family:"Space Mono",monospace;font-size:0.68rem;color:var(--text-3);letter-spacing:0.16em;text-transform:uppercase;}
+  .stack-block .lead{color:var(--text-2);font-weight:300;margin-bottom:26px;font-size:0.98rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-family:"Space Mono",monospace;font-size:0.8rem;letter-spacing:0.04em;
+    padding:9px 15px;border-radius:8px;border:1px solid var(--line);color:var(--text-1);
+    transition:all .22s var(--enter);
+  }
+  .chip:hover{border-color:var(--ember);color:var(--ember);transform:translateY(-2px);}
+  .chip.lead-chip{background:var(--ember-soft);border-color:transparent;color:var(--ember);}
+
+  /* FOCUS / SELECTED */
+  .focus-list{display:flex;flex-direction:column;}
+  .focus-row{
+    display:grid;grid-template-columns:70px 1fr auto;gap:28px;align-items:center;
+    padding:30px 0;border-top:1px solid var(--line-soft);transition:padding .3s var(--enter);
+  }
+  .focus-row:last-child{border-bottom:1px solid var(--line-soft);}
+  .focus-row:hover{padding-left:14px;}
+  .focus-row .idx{font-family:"Space Mono",monospace;color:var(--text-3);font-size:0.85rem;}
+  .focus-row h3{font-size:1.35rem;font-weight:700;}
+  .focus-row p{font-size:0.94rem;color:var(--text-2);font-weight:300;margin-top:4px;}
+  .focus-row .tag{font-family:"Space Mono",monospace;font-size:0.72rem;color:var(--ember);letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap;}
+
+  /* EDU + CTA */
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;}
+  .edu-card{border:1px solid var(--line-soft);border-radius:14px;padding:40px 36px;background:var(--surface);}
+  .edu-card .role{font-family:"Space Mono",monospace;font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3);}
+  .edu-card h3{font-size:1.5rem;font-weight:700;margin:14px 0 8px;}
+  .edu-card p{font-weight:300;color:var(--text-2);}
+  .cta-box h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.02;}
+  .cta-box p{margin:18px 0 30px;font-weight:300;color:var(--text-2);font-size:1.05rem;max-width:40ch;}
+
+  footer{border-top:1px solid var(--line-soft);padding:38px 0;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-family:"Space Mono",monospace;font-size:0.74rem;letter-spacing:0.12em;color:var(--text-3);text-transform:uppercase;}
+  .foot-inner a{color:var(--text-2);text-decoration:none;transition:color .2s;}
+  .foot-inner a:hover{color:var(--ember);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--enter),transform .8s var(--enter);}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:820px){
+    .nav-links a:not(.ghlink){display:none;}
+    .stack-grid{grid-template-columns:1fr;gap:44px;}
+    .foot-grid{grid-template-columns:1fr;gap:36px;}
+    .focus-row{grid-template-columns:44px 1fr;gap:16px;}
+    .focus-row .tag{grid-column:2;}
+    .pillar{border-right:none;border-bottom:1px solid var(--line-soft);}
+    .pillar:last-child{border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="veil"></div>
+
+<nav>
+  <div class="brand">Emmanuel<span>.</span></div>
+  <div class="nav-links">
+    <a href="#work">Focus</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+    <a class="ghlink" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="hero-tag eyebrow">Smart Contract Developer · EVM</div>
+    <h1 class="hero-title">
+      Building trust<br>
+      <span class="stroke">into</span> the <span class="em">on&#8209;chain</span><br>
+      void.
+    </h1>
+    <p class="hero-sub">
+      I write Solidity for EVM chains: contracts that hold value and hold up under scrutiny. Backed by years shipping backend systems before the code went immutable.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noopener">View the code</a>
+      <a class="btn btn-ghost" href="#stack">See the stack</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>EVM</b>Solidity · on-chain</div>
+      <div><b>Node.js</b>backend origins</div>
+      <div><b>B.Sc</b>Computer Science</div>
+    </div>
+  </header>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What I build</div>
+      <h2>Contracts don't get a second deploy. So the first one earns its place.</h2>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="n">01</div>
+        <h3>Smart contracts</h3>
+        <p>Solidity systems for EVM chains: tokens, vaults, access control, and the logic that moves value. Written to be read, audited, and trusted.</p>
+      </div>
+      <div class="pillar">
+        <div class="n">02</div>
+        <h3>Protocol logic</h3>
+        <p>Turning mechanism design into on-chain rules. Gas-aware patterns, safe upgrade paths, and state that behaves the same on block one and block one million.</p>
+      </div>
+      <div class="pillar">
+        <div class="n">03</div>
+        <h3>Full-stack roots</h3>
+        <p>A backend engineer before a chain engineer. APIs, databases, and services that connect the off-chain world to the contracts underneath.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The toolkit</div>
+      <h2>Two lifetimes of code. One direction of travel.</h2>
+      <p>From request handlers and query planners to state machines that live forever on-chain.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-block reveal">
+        <h3>On-chain <span class="era">Now</span></h3>
+        <p class="lead">EVM development, end to end.</p>
+        <div class="chips">
+          <span class="chip lead-chip">Solidity</span>
+          <span class="chip">EVM chains</span>
+          <span class="chip">Smart contracts</span>
+          <span class="chip">Gas optimization</span>
+          <span class="chip">Contract security</span>
+        </div>
+      </div>
+      <div class="stack-block reveal">
+        <h3>Backend <span class="era">Foundation</span></h3>
+        <p class="lead">The systems work that came first.</p>
+        <div class="chips">
+          <span class="chip">JavaScript</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">REST APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How I move</div>
+      <h2>The way I approach on-chain work.</h2>
+    </div>
+    <div class="focus-list reveal">
+      <div class="focus-row">
+        <div class="idx">/01</div>
+        <div>
+          <h3>Read before write</h3>
+          <p>Understand the mechanism fully before a single line ships. Immutable code rewards patience.</p>
+        </div>
+        <div class="tag">Design</div>
+      </div>
+      <div class="focus-row">
+        <div class="idx">/02</div>
+        <div>
+          <h3>Assume adversaries</h3>
+          <p>Every function is a surface. I write like someone is already trying to break it.</p>
+        </div>
+        <div class="tag">Security</div>
+      </div>
+      <div class="focus-row">
+        <div class="idx">/03</div>
+        <div>
+          <h3>Off-chain to on-chain</h3>
+          <p>The backend background means contracts don't live in isolation. They plug into real systems.</p>
+        </div>
+        <div class="tag">Integration</div>
+      </div>
+      <div class="focus-row">
+        <div class="idx">/04</div>
+        <div>
+          <h3>Still a student</h3>
+          <p>Finishing a Computer Science degree while shipping. The fundamentals keep the fast stuff honest.</p>
+        </div>
+        <div class="tag">Growth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="cta-box reveal">
+        <h2>Have a contract that needs to hold up?</h2>
+        <p>Whether it's a new protocol or a backend that has to talk to one, the code is where I'll be.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noopener">Open GitHub ↗</a>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="role">Currently</div>
+        <h3>B.Sc, Computer Science</h3>
+        <p>Undergraduate. Building on EVM chains in parallel: theory in one hand, mainnet in the other.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Emmanuel · Smart Contract Developer</span>
+    <span><a href="https://github.com/Emmanuel-webDev" target="_blank" rel="noopener">github.com/Emmanuel-webDev</a></span>
+  </div>
+</footer>
+
+<script>
+// ---- Starfield + dust arc, echoing the void reference ----
+const cv = document.getElementById('stars');
+const ctx = cv.getContext('2d');
+let W, H, stars = [], dust = [];
+function resize(){
+  W = cv.width = window.innerWidth * devicePixelRatio;
+  H = cv.height = window.innerHeight * devicePixelRatio;
+  cv.style.width = window.innerWidth + 'px';
+  cv.style.height = window.innerHeight + 'px';
+  build();
+}
+function build(){
+  stars = [];
+  const count = Math.min(420, Math.floor(W*H/9000));
+  for(let i=0;i<count;i++){
+    stars.push({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*1.3*devicePixelRatio + 0.2,
+      a: Math.random()*0.7 + 0.15,
+      tw: Math.random()*0.02 + 0.004,
+      ph: Math.random()*Math.PI*2,
+      ember: Math.random() < 0.10
+    });
+  }
+  // diagonal dust arc
+  dust = [];
+  const dcount = Math.min(1400, Math.floor(W*H/2600));
+  for(let i=0;i<dcount;i++){
+    const t = Math.random();
+    // parametric curve sweeping from lower-left to upper-right, bowed
+    const cx = t*W*1.15 - W*0.1;
+    const bow = Math.sin(t*Math.PI)*H*0.30;
+    const cy = H*0.86 - t*H*0.62 - bow*0.5;
+    const spread = (Math.random()-0.5) * H * (0.09 + Math.sin(t*Math.PI)*0.10);
+    dust.push({
+      x: cx + (Math.random()-0.5)*40*devicePixelRatio,
+      y: cy + spread,
+      r: Math.random()*1.1*devicePixelRatio + 0.15,
+      a: Math.random()*0.55 + 0.05,
+      ember: Math.random() < 0.06
+    });
+  }
+}
+let time = 0;
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  time += 0.016;
+  // dust
+  for(const d of dust){
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+    if(d.ember){ ctx.fillStyle = `rgba(240,150,80,${d.a})`; }
+    else { ctx.fillStyle = `rgba(238,238,240,${d.a})`; }
+    ctx.fill();
+  }
+  // stars
+  for(const s of stars){
+    const a = s.a * (0.65 + 0.35*Math.sin(time*1.5 + s.ph));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    if(s.ember){ ctx.fillStyle = `rgba(240,160,90,${a})`; }
+    else { ctx.fillStyle = `rgba(242,240,239,${a})`; }
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize', resize);
+resize(); draw();
+
+// ---- reveal on scroll ----
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
